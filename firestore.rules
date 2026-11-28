@@ -1,0 +1,57 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+
+    function signedIn() { return request.auth != null; }
+
+    function ownsTurbine(sn) {
+      return signedIn() &&
+        get(/databases/$(db)/documents/turbines/$(sn)).data.profileId == request.auth.uid;
+    }
+
+    function activeOwnedTurbine(sn) {
+      return ownsTurbine(sn) &&
+        get(/databases/$(db)/documents/turbines/$(sn)).data.activated == true;
+    }
+
+    match /users/{uid} {
+      allow read, create, update: if signedIn() && request.auth.uid == uid;
+    }
+
+    match /turbines/{sn} {
+      allow read: if signedIn()
+        && resource.data.profileId == request.auth.uid
+        && resource.data.activated == true;
+
+      allow create: if signedIn()
+        && request.resource.data.profileId == request.auth.uid
+        && request.resource.data.activated == false;
+
+      allow update: if signedIn()
+        && resource.data.profileId == request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys()
+             .hasOnly(['customName', 'latitude', 'longitude']);
+
+      allow delete: if signedIn() && resource.data.profileId == request.auth.uid;
+
+      match /pairingCodes/{id} {
+        allow read, delete: if ownsTurbine(sn);
+        allow create: if ownsTurbine(sn) && request.resource.data.validatedAt == null;
+      }
+
+      match /telemetries/{id} {
+        allow read: if activeOwnedTurbine(sn);
+        allow write: if false;
+      }
+
+      match /telemetriesHourly/{id} {
+        allow read: if activeOwnedTurbine(sn);
+        allow write: if false;
+      }
+    }
+
+    match /turbineSecrets/{sn} {
+      allow read, write: if false;
+    }
+  }
+}

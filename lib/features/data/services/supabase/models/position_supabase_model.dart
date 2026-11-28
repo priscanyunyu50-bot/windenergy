@@ -1,13 +1,19 @@
 import 'package:windenergy/features/domain/entities/position.dart';
 
-class PositionSupabaseModel extends Position{
-  const PositionSupabaseModel({super.latitude, super.longitude});
+class PositionFirebaseModel extends Position {
+  const PositionFirebaseModel({super.latitude, super.longitude});
 
-  factory PositionSupabaseModel.fromMap({required Map<String, dynamic> map}){
-    final position = PositionSupabaseModel(
-      latitude: map["latitude"] as double,
-      longitude: map["longitude"] as double
+  factory PositionFirebaseModel.fromMap({required Map<String, dynamic> map}) {
+    return PositionFirebaseModel(
+      latitude: (map["latitude"] as num).toDouble(),
+      longitude: (map["longitude"] as num).toDouble(),
     );
-    return position;
+  }
+
+  Map<String, dynamic> toMap() {
+    return {
+      "latitude": latitude,
+      "longitude": longitude,
+    };
   }
 }

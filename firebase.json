@@ -1,0 +1,29 @@
+{
+  "firestore": {
+    "rules": "firestore.rules",
+    "indexes": "firestore.indexes.json"
+  },
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "windenergy-7b2bd",
+          "appId": "1:122882085498:android:33ce1771bff62cf10c21c3",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "windenergy-7b2bd",
+          "configurations": {
+            "android": "1:122882085498:android:33ce1771bff62cf10c21c3",
+            "ios": "1:122882085498:ios:7bd59ce4f0bba4f60c21c3",
+            "macos": "1:122882085498:ios:7bd59ce4f0bba4f60c21c3",
+            "web": "1:122882085498:web:3db426f7f86e10ed0c21c3",
+            "windows": "1:122882085498:web:061d568de78ac2410c21c3"
+          }
+        }
+      }
+    }
+  }
+}
