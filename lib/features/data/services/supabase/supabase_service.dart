@@ -18,9 +18,13 @@ class SupabaseService extends DbService{
   @override
   FutureResult<int> createTurbine({String userId = "", String serialNumber = "", String customName ="", Position position = const Position()}) async {
     try{
-      final response = await supabaseClient.from("turbines").insert({
+      
+       final response = await supabaseClient.from("turbines").insert({"serial_number":serialNumber, "custom_name":customName}).select("id").single();
+      
+      await supabaseClient.from("turbines").insert({
         "serial_number":serialNumber,
         "profile_id":userId,
+       
         "custom_name":customName,
         "latitude": position.latitude,
         "longitude":position.longitude
@@ -55,7 +59,7 @@ class SupabaseService extends DbService{
   @override
   FutureResult<PairingCode> readPairingCode({int turbineId = 0}) async {
     try{
-      final response = await supabaseClient.from("pairing_codes_with_status").select().eq("turbineId", turbineId).single();
+      final response = await supabaseClient.from("pairing_codes").select().eq("turbineId", turbineId).single();
       final pairingCode = PairingCodeSupabaseModel.fromMap(map: response);
       return Success(value: pairingCode);
     } catch(e){
@@ -78,7 +82,7 @@ class SupabaseService extends DbService{
   FutureResult<double> readTotalPowerW({String userId = ""}) async {
     try{
       final response = await supabaseClient.from("total_power_view").select().eq("profile_id", userId).single();
-      final totalPowerW = double.parse(response["power_w"]);
+      final totalPowerW = double.parse(response["total_power_w"]);
       return Success(value: totalPowerW);
     } catch(e){
       throw ServerException(reason: "an error occurred on the server");
@@ -97,7 +101,7 @@ class SupabaseService extends DbService{
   @override
   FutureResult<List<Turbine>> readTurbines({String userId = ""})async {
     try{
-      final responseList = await supabaseClient.from("turbines_with_status").select().eq("user_id", userId);
+      final responseList = await supabaseClient.from("turbines_with_Status").select().eq("user_id", userId);
       final ret = <Turbine>[];
       for(final response in responseList){
         ret.add(TurbineSupabaseModel.fromMap(map: response));
@@ -142,7 +146,7 @@ class SupabaseService extends DbService{
       final response = await supabaseClient.auth.signUp(
         email: email,
         password: password,
-        data: {"full_name":fullName}
+        data: {"full_Name":fullName}
       );
       return Success<String>(value: response.session!.user.id);
     } on AuthException catch(e){
