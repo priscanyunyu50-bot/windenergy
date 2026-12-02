@@ -4,9 +4,12 @@
 
 list(APPEND FLUTTER_PLUGIN_LIST
   app_links
+<<<<<<< HEAD
   firebase_core
   cloud_firestore
   firebase_auth
+=======
+>>>>>>> c55a0da8d71f6c36ca796a952197390b4f7d3cbe
   url_launcher_windows
 )
 

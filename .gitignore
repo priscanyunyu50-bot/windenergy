@@ -46,4 +46,7 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+<<<<<<< HEAD
 .env
+=======
+>>>>>>> c55a0da8d71f6c36ca796a952197390b4f7d3cbe
